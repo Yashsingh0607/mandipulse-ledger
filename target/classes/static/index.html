@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MandiPulse Ledger</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>MandiPulse Ledger</h1>
+    <p>Deal bolo. Sudhaar dikhenge. Buyer aur seller same version confirm karenge.</p>
+  </header>
+
+  <main>
+    <div id="msg" role="alert" aria-live="assertive" hidden></div>
+
+    <section id="input" class="card">
+      <label for="deal-text" class="big-label">Deal bolo</label>
+      <textarea id="deal-text" rows="4" autocomplete="off" spellcheck="false"
+        placeholder="Jaise: 40 kilo pyaaz 28 rupaye kilo ke bhaav se... nahi, 26.50 final... pichle 300 adjust kar dena"></textarea>
+      <p class="hint">Wispr Flow se bolein (text isi box me type ho jayega) ya keyboard se likhein.
+        Yeh app khud awaaz record nahi karta.</p>
+      <div class="presets" id="presets"></div>
+      <div class="row">
+        <button type="button" class="big primary" data-act="parse">Samjho</button>
+        <button type="button" class="small" data-act="manual">Haath se bharein</button>
+      </div>
+    </section>
+
+    <section id="editor" class="card" hidden></section>
+    <section id="deal" class="card" hidden></section>
+    <section id="receipt-wrap" class="card" hidden></section>
+  </main>
+
+  <footer id="disclaimer">Yeh record sirf yaad ke liye hai, kanooni saboot nahi. Payment nahi hota.</footer>
+
+  <script src="receipt.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
