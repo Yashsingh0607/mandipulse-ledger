@@ -92,5 +92,5 @@ Parsing, calculation, versions and receipts are separate classes and files.
 
 - Core logic (parser, calculator, version store): 57 checks run and passing, including presets A, B and C, number formats, colloquial numbers, corrections, rounding, version and dispute rules.
 - Browser flow against the same core classes: 42 checks passing (all three presets, struck-through corrections, blocked total, version 2, disputed deal, receipt, manual entry, no horizontal scroll at 420 px).
-- The 24 JUnit tests in `src/test` pass when run through a small stand-in test runner (the real JUnit 5 jars could not be downloaded in the build sandbox).
-- The Spring Boot layer (`DealController`, `ApiErrors`, `AppConfig`) type-checks against stand-ins for the Spring annotations, but has **not** been run on real Spring Boot, and the Docker image has **not** been built. Before submitting, run `mvn test` and `docker compose up --build`, open <http://localhost:3000>, and try preset A.
+- GitHub Actions (`.github/workflows/ci.yml`) runs on every push: `mvn -B test` (the 24 JUnit 5 tests) and `docker compose up -d --build`, then checks `/api/health`, the main screen and `/api/parse` on port 3000. Both jobs pass on real Spring Boot 3.4.1 and a real Docker build.
+- Not automated: clicking through the screen in a browser against the real Spring server. Open <http://localhost:3000> and try preset A.
