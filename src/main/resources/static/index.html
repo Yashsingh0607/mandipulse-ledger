@@ -3,19 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14532d">
   <title>MandiPulse Ledger</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>MandiPulse Ledger</h1>
-    <p>Deal bolo. Sudhaar dikhenge. Buyer aur seller same version confirm karenge.</p>
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="14" fill="#f2a93b"/>
+        <path d="M8 26h6l3-9 5 18 5-24 4 15h9" fill="none" stroke="#14532d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <h1>MandiPulse Ledger</h1>
+        <p>Mandi ka hisaab, ab awaaz se.</p>
+      </div>
+    </div>
+    <ol class="steps" aria-label="Teen kadam">
+      <li><b>1</b> Bolo</li>
+      <li><b>2</b> Dekho</li>
+      <li><b>3</b> Dono confirm karo</li>
+    </ol>
   </header>
 
   <main>
     <div id="msg" role="alert" aria-live="assertive" hidden></div>
 
-    <section id="input" class="card">
+    <section id="input" class="card stage">
+      <div class="hero">
+        <button type="button" id="mic" class="mic" aria-label="Bolne ke liye box chunein">
+          <span class="ring r1"></span><span class="ring r2"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="44" height="44">
+            <path fill="currentColor" d="M12 15a4 4 0 0 0 4-4V6a4 4 0 1 0-8 0v5a4 4 0 0 0 4 4zm6-4a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.09A6 6 0 0 0 18 11z"/>
+          </svg>
+        </button>
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <h2 class="hero-title">Bas bolo. Hisaab apne aap.</h2>
+        <p class="state idle">Mic dabayein, phir Wispr Flow se bolein. Text neeche aa jayega.</p>
+        <p class="state live">Box taiyaar hai. Ab bolein…</p>
+      </div>
+
       <label for="deal-text" class="big-label">Deal bolo</label>
       <textarea id="deal-text" rows="4" autocomplete="off" spellcheck="false"
         placeholder="Jaise: 40 kilo pyaaz 28 rupaye kilo ke bhaav se... nahi, 26.50 final... pichle 300 adjust kar dena"></textarea>
@@ -37,5 +64,6 @@
 
   <script src="receipt.js"></script>
   <script src="app.js"></script>
+  <script src="voice.js"></script>
 </body>
 </html>
